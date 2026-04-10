@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Glitch Demo</title>
+
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        background: black;
+        color: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        flex-direction: column;
+    }
+
+    button {
+        padding: 15px 30px;
+        font-size: 18px;
+        background: #39ff14; /* açık yeşil */
+        border: none;
+        cursor: pointer;
+        border-radius: 8px;
+    }
+
+    .glitch {
+        animation: glitch 0.1s infinite;
+    }
+
+    @keyframes glitch {
+        0% { transform: translate(2px, -2px); }
+        25% { transform: translate(-2px, 2px); }
+        50% { transform: translate(2px, 2px); }
+        75% { transform: translate(-2px, -2px); }
+        100% { transform: translate(0, 0); }
+    }
+
+    .box {
+        position: absolute;
+        background: rgba(57, 255, 20, 0.8);
+        color: black;
+        padding: 10px;
+        font-size: 14px;
+        border-radius: 5px;
+        animation: float 2s linear infinite;
+    }
+
+    @keyframes float {
+        from { transform: translateY(100vh); }
+        to { transform: translateY(-100px); }
+    }
+</style>
+</head>
+
+<body>
+
+<button onclick="startEffect()">Efekti Başlat</button>
+
+<script>
+function startEffect() {
+    document.body.classList.add("glitch");
+
+    let interval = setInterval(() => {
+        createBox();
+    }, 200);
+
+    setTimeout(() => {
+        document.body.classList.remove("glitch");
+        clearInterval(interval);
+        document.querySelectorAll(".box").forEach(el => el.remove());
+    }, 10000); // 10 saniye
+}
+
+function createBox() {
+    const box = document.createElement("div");
+    box.classList.add("box");
+
+    box.innerText = "Eğlenceli efekt 😄";
+
+    box.style.left = Math.random() * window.innerWidth + "px";
+
+    document.body.appendChild(box);
+
+    setTimeout(() => {
+        box.remove();
+    }, 2000);
+}
+</script>
+
+</body>
+</html>
